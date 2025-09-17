@@ -24,6 +24,23 @@
   }
 }
 
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remove-all-btn {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-family: 'Roboto';
+  font-weight: 500;
+  font-size: 16px;
+  color: #0b69ff;
+  cursor: pointer;
+}
+
 .cart-heading {
   color: #3e4c59;
   font-family: 'Roboto';
@@ -35,39 +52,4 @@
   .cart-heading {
     font-size: 48px;
   }
-}
-
-/* Write your CSS here */
-.cart-summary-container {
-  margin-top: 20px;
-}
-
-.cart-summary-details {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.order-total-label {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.total-value {
-  margin-left: 8px;
-  color: green;
-}
-
-.total-items {
-  font-size: 14px;
-  color: gray;
-}
-
-.remove-all-button {
-  background-color: red;
-  color: white;
-  padding: 8px 12px;
-  border: none;
-  cursor: pointer;
-  border-radius: 4px;
 }

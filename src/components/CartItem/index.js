@@ -13,19 +13,17 @@ const CartItem = props => (
         incrementCartItemQuantity,
         decrementCartItemQuantity,
       } = value
-
       const {cartItemDetails} = props
       const {id, title, brand, quantity, price, imageUrl} = cartItemDetails
-
-      const onClickRemoveItem = () => {
+      const onRemoveCartItem = () => {
         removeCartItem(id)
       }
 
-      const onClickIncrement = () => {
+      const onIncrementCartItemQty = () => {
         incrementCartItemQuantity(id)
       }
 
-      const onClickDecrement = () => {
+      const onDecrementCartItemQty = () => {
         decrementCartItemQuantity(id)
       }
 
@@ -37,12 +35,12 @@ const CartItem = props => (
               <p className="cart-product-title">{title}</p>
               <p className="cart-product-brand">by {brand}</p>
             </div>
-
             <div className="cart-quantity-container">
               <button
                 type="button"
                 className="quantity-controller-button"
-                onClick={onClickDecrement}
+                aria-label="Mute volume"
+                onClick={onDecrementCartItemQty}
                 data-testid="minus"
               >
                 <BsDashSquare color="#52606D" size={12} />
@@ -51,20 +49,19 @@ const CartItem = props => (
               <button
                 type="button"
                 className="quantity-controller-button"
-                onClick={onClickIncrement}
+                aria-label="Mute volume"
+                onClick={onIncrementCartItemQty}
                 data-testid="plus"
               >
                 <BsPlusSquare color="#52606D" size={12} />
               </button>
             </div>
-
             <div className="total-price-remove-container">
               <p className="cart-total-price">Rs {price * quantity}/-</p>
               <button
                 className="remove-button"
                 type="button"
-                onClick={onClickRemoveItem}
-                data-testid="remove"
+                onClick={onRemoveCartItem}
               >
                 Remove
               </button>
@@ -73,7 +70,9 @@ const CartItem = props => (
           <button
             className="delete-button"
             type="button"
-            onClick={onClickRemoveItem}
+            aria-label="Mute volume" // Check this
+            onClick={onRemoveCartItem}
+            data-testid="remove"
           >
             <AiFillCloseCircle color="#616E7C" size={20} />
           </button>
